@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#006450">
   <meta name="description" content="한국과 일본, 유럽의 차량용 LPG 충전소를 도시, 주소, 현재 위치로 찾으세요. 충전소별 거리와 연락처를 확인하고 길찾기를 시작할 수 있습니다.">
-  <meta name="referrer" content="no-referrer">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>LPG 캐치 · 차량용 LPG 충전소 찾기</title>
   <link rel="icon" href="./icon.svg">
   <link rel="stylesheet" href="./style.css">
@@ -16,6 +16,7 @@
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></symbol>
     <symbol id="location" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3"/></symbol>
+    <symbol id="rows" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"/></symbol>
     <symbol id="map" viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2V5Zm6-2v16m6-14v16"/></symbol>
     <symbol id="route" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="m20 2-18 8q-2 1 .5 1.8L10 14l2.2 7.5q.8 2.5 1.8.5l8-18q1-3-2-2Z"/></symbol>
     <symbol id="phone" viewBox="0 0 24 24"><path d="M6 3h2l2 5-2.5 2.5c1.8 3 3 4.2 6 6L16 14l5 2v2q0 3-4 3C11 21 3 13 3 7q0-4 3-4Z"/></symbol>
@@ -60,11 +61,18 @@
         <div class="filters">
           <select aria-label="국가 선택" id="country"><option value="">모든 국가</option></select>
           <button id="open" type="button" aria-pressed="false"><svg class="ico"><use href="#clock"/></svg>24시간</button>
+          <button type="button" id="map-switch" aria-controls="map-panel" aria-expanded="false" disabled><svg class="ico"><use href="#map"/></svg><span>지도 보기</span></button>
         </div>
       </div>
       <div class="caution"><svg class="ico"><use href="#info"/></svg>출발 전에 차량용 LPG 판매 여부와 영업시간을 충전소에 확인하세요.</div>
-      <ol id="stations"></ol>
-      <button type="button" class="more" hidden>더 보기 <svg class="ico"><use href="#chevron"/></svg></button>
+      <div id="map-panel" hidden>
+        <div id="station-map" role="region" aria-label="LPG 충전소 지도" data-tiles="https://tile.openstreetmap.org/{z}/{x}/{y}.png"></div>
+        <p id="map-status" role="status"></p>
+      </div>
+      <div id="list-panel">
+        <ol id="stations"></ol>
+        <button type="button" class="more" hidden>더 보기 <svg class="ico"><use href="#chevron"/></svg></button>
+      </div>
       <button type="button" class="reset" hidden>처음으로</button>
     </section>
   </main>
@@ -76,7 +84,7 @@
         <a href="./privacy.html">개인정보 처리방침</a>
         <a href="./delete-account.html">계정 삭제</a>
       </div>
-      <p>충전소 자료 &nbsp; <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>, <a href="https://docs.overturemaps.org/attribution/">Overture Maps Foundation</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>
+      <p>충전소 자료 &nbsp; <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>
         <br><a href="https://www.data.go.kr/data/15001643/fileData.do">한국가스안전공사 · 전국 LPG 충전소 현황 (2026.09.11)</a>
         <br><a href="./stations.json" download>전체 충전소 자료 다운로드 (JSON)</a></p>
     </div>

@@ -158,3 +158,32 @@ footer p a {text-decoration: underline; text-underline-offset: 3px}
   #locate {font-size: 13px; padding: 0 8px}
   .magnify {width: 30px}
 }
+
+/* The map stays entirely optional, including the Leaflet assets and tiles. */
+.filters {flex-wrap: wrap}
+.filters #map-switch {color: white; border-color: var(--green); background: var(--green)}
+.filters #map-switch:hover {background: #004e40}
+#map-panel {margin-top: 18px}
+#station-map {height: clamp(330px, 59vh, 530px); border-radius: 14px; background: var(--light); isolation: isolate; font-family: inherit}
+#map-status {color: var(--muted); margin: 10px 0; font-size: 14px}
+#station-map .pin, #station-map .cluster {
+  display: grid; place-items: center; border: 2px solid white; box-shadow: 0 2px 6px #001f2b45;
+  border-radius: 50%; background: var(--green); color: var(--lime); font-size: 14px; font-weight: 800;
+}
+#station-map .pin::before {content: ""; width: 19px; height: 24px; background: url(./logo.svg) center / contain no-repeat}
+#station-map .cluster {background: var(--lime); color: #024438}
+#station-map .leaflet-marker-icon:focus-visible {outline: 3px solid #da4b0e}
+#station-map .leaflet-popup-content {margin: 17px 22px 17px 16px; min-width: 150px; font: inherit; line-height: 1.4}
+#station-map .leaflet-popup-content h3 {font-size: 16px; margin: 0}
+#station-map .leaflet-popup-content p {font-size: 14px; margin: 4px 0 11px}
+#station-map .route {display: inline-flex; align-items: center; justify-content: center; gap: 6px; color: white; text-decoration: none; border-radius: 9px; padding: 11px 17px; min-height: 42px; font-size: 14px}
+#station-map .leaflet-control-attribution {background: #fffe; font-size: 12px; letter-spacing: 0; color: #1e352d}
+#station-map .leaflet-control-attribution a {color: #00523e; text-decoration: underline}
+@media(max-width: 420px) {
+  .filters {gap: 6px}
+  .filters button, .filters select {padding: 0 9px; gap: 4px}
+}
+@media(max-width: 350px) {
+  .filters button, .filters select {padding: 0 7px; font-size: 13px}
+  .filters select {max-width: 104px}
+}

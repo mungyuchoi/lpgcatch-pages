@@ -135,6 +135,7 @@ function render() {
   list.replaceChildren();
   reset.hidden = matches.length !== 0;
   appendPage();
+  updateView();
 }
 
 function cancelLocation() {
@@ -238,4 +239,159 @@ async function load() {
     reset.onclick = () => location.reload();
   }
 }
+// Only load the map library and request visible tiles after an explicit switch.
+const mapSwitch = $('#map-switch');
+const statusText = $('#map-status');
+let map;
+let markers;
+let mapRequest;
+let mapTimer;
+let showMap = false;
+
+function loadLeaflet() {
+  if (mapRequest) return mapRequest;
+  const css = document.createElement('link');
+  css.rel = 'stylesheet';
+  css.href = './vendor/leaflet/leaflet.css';
+  const js = document.createElement('script');
+  js.src = './vendor/leaflet/leaflet.js';
+  mapRequest = Promise.all([css, js].map(asset => new Promise((resolve, reject) => {
+    asset.onload = resolve;
+    asset.onerror = reject;
+    document.head.append(asset);
+  })));
+  return mapRequest;
+}
+
+function initializeMap() {
+  const el = $('#station-map');
+  map = L.map(el, {minZoom: 2, maxZoom: 19, scrollWheelZoom: false, zoomControl: false});
+  map.attributionControl.setPrefix(false);
+  L.control.zoom({zoomInTitle: '확대', zoomOutTitle: '축소'}).addTo(map);
+  L.tileLayer(el.dataset.tiles, {
+    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
+    maxZoom: 19, noWrap: true, updateWhenIdle: true, updateWhenZooming: false,
+    referrerPolicy: 'strict-origin-when-cross-origin',
+  }).on('tileerror', () => {
+    statusText.textContent = '지도 배경을 불러오지 못했어요. 목록 보기에서 충전소를 확인할 수 있습니다.';
+  }).addTo(map);
+  markers = L.layerGroup().addTo(map);
+  map.on('moveend', drawPins);
+}
+
+function openStation(entry) {
+  // Use the same text-only fields and destination links as the accessible list.
+  const row = stationItem(entry, 0);
+  const box = document.createElement('div');
+  box.append(row.querySelector('h3'), row.querySelector('.address'), row.querySelector('.route'));
+  L.popup({maxWidth: Math.min(275, map.getSize().x - 80), offset: [0, -14]})
+    .setLatLng(entry.station).setContent(box).openOn(map);
+}
+
+function drawPins() {
+  if (!showMap || !matches.length) return;
+  markers.clearLayers();
+  const bounds = map.getBounds();
+  const groups = new Map();
+  const zoom = map.getZoom();
+  const size = zoom >= 18 ? 1 : 46;
+  // Group only the currently visible results in screen space.
+  for (const entry of matches) {
+    const point = entry.station;
+    if (!bounds.contains(point)) continue;
+    const p = map.project(point);
+    const x = Math.floor(p.x / size);
+    const y = Math.floor(p.y / size);
+    const key = x + ':' + y;
+    let bucket = groups.get(key);
+    if (!bucket && zoom < 18) {
+      // Adjacent cells can have pins straddling their common edge.
+      for (let dx = -1; dx <= 1 && !bucket; dx++) {
+        for (let dy = -1; dy <= 1; dy++) {
+          const neighbor = groups.get((x + dx) + ':' + (y + dy));
+          if (neighbor && p.distanceTo(neighbor.pixel) < size) {
+            bucket = neighbor;
+            break;
+          }
+        }
+      }
+    }
+    if (!bucket) {
+      bucket = {pixel: p, group: []};
+      groups.set(key, bucket);
+    }
+    bucket.group.push(entry);
+  }
+  if (centre) {
+    L.circleMarker(centre, {radius: 6, color: 'white', weight: 3, fillColor: '#1273df',
+      fillOpacity: 1, interactive: false}).addTo(markers);
+  }
+  for (const {group} of groups.values()) {
+    const entry = group[0];
+    const many = group.length > 1;
+    const point = entry.station;
+    const icon = L.divIcon({
+      className: many ? 'cluster' : 'pin', html: many ? String(group.length) : '',
+      iconSize: many ? [43, 43] : [36, 36],
+    });
+    const title = many ? '충전소 ' + group.length + '곳 확대' : entry.station.name + ' 상세 정보';
+    const marker = L.marker(point, {icon, title, riseOnHover: true})
+      .on('add', event => event.target.getElement().setAttribute('aria-label', title))
+      .addTo(markers);
+    marker.on('click', () => {
+      if (many) map.setView(point, Math.min(19, zoom + 2));
+      else openStation(entry);
+    });
+  }
+}
+
+async function displayMap() {
+  statusText.textContent = '지도를 불러오고 있어요.';
+  try {
+    await loadLeaflet();
+    if (!showMap || !matches.length) return;
+    if (!map) initializeMap();
+    map.invalidateSize({pan: false});
+    map.closePopup();
+    const padding = [44, 44];
+    if (centre) {
+      // Include the nearest station and the selected centre even in sparse areas.
+      const first = matches[0].station;
+      const opposite = [2 * centre.lat - first.lat, 2 * centre.lon - first.lon];
+      const area = L.latLngBounds([first, opposite]);
+      map.fitBounds(area, {padding, maxZoom: 13, animate: false});
+    } else {
+      map.fitBounds(matches.map(entry => entry.station), {padding, maxZoom: 15, animate: false});
+    }
+    statusText.textContent = (centre ? '파란 점은 검색 중심입니다. ' : '') +
+      '숫자를 누르면 확대되고 핀을 누르면 주소와 길찾기가 표시됩니다.';
+  } catch {
+    statusText.textContent = '지도를 불러오지 못했어요. 목록 보기를 이용하거나 새로고침해 주세요.';
+  }
+}
+
+function updateView() {
+  clearTimeout(mapTimer);
+  mapSwitch.disabled = !matches.length && !showMap;
+  $('#list-panel').hidden = showMap;
+  $('#map-panel').hidden = !showMap || !matches.length;
+  mapSwitch.setAttribute('aria-expanded', String(showMap && matches.length > 0));
+  mapSwitch.querySelector('span').textContent = showMap ? '목록 보기' : '지도 보기';
+  mapSwitch.querySelector('use').setAttribute('href', showMap ? '#rows' : '#map');
+  if ((!showMap || !matches.length) && map) {
+    // A hidden Leaflet instance would continue reacting to window resizes.
+    map.remove();
+    map = markers = null;
+  }
+  if (showMap && matches.length) {
+    // Avoid refetching intermediate viewports while typing an address.
+    mapTimer = setTimeout(displayMap, document.activeElement === query ? 450 : 0);
+  }
+}
+
+mapSwitch.addEventListener('click', () => {
+  showMap = !showMap;
+  updateView();
+});
+
 load();
