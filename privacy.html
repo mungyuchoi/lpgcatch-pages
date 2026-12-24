@@ -9,6 +9,10 @@
   <title>LPG 캐치 · 개인정보 처리방침</title>
   <link rel="icon" href="./icon.svg">
   <link rel="stylesheet" href="./style.css">
+  <style>
+    .doc .languages {display: flex; flex-wrap: wrap; gap: 0 18px; margin: 12px 0 20px; font-size: 15px}
+    .doc .languages a {padding: 10px 0}
+  </style>
 </head>
 <body>
   <header>
@@ -19,11 +23,18 @@
   </header>
   <main class="wrap doc">
     <h1>개인정보 처리방침</h1>
+    <nav class="languages" aria-label="다른 언어로 이용 안내 보기">
+      <a lang="en" hreflang="en" href="./help.html#en">English</a>
+      <a lang="de" hreflang="de" href="./help.html#de">Deutsch</a>
+      <a lang="it" hreflang="it" href="./help.html#it">Italiano</a>
+      <a lang="pl" hreflang="pl" href="./help.html#pl">Polski</a>
+      <a lang="es" hreflang="es" href="./help.html#es">Español</a>
+    </nav>
     <p class="date">시행일 2026년 12월 25일</p>
     <p>LPG 캐치 운영팀은 Android·iPhone 앱과 충전소 검색 웹사이트를 운영합니다. 이름이나 이메일 주소 없이 충전소를 찾을 수 있습니다. 광고, 결제, 방문 분석 도구는 사용하지 않습니다.</p>
     <h2>위치와 검색</h2>
     <p>현재 위치는 이용자가 위치 기능을 요청하고 권한을 허용했을 때 기기에서 주변 충전소와 거리를 계산하는 데 사용합니다. GPS 좌표를 제보에 첨부하거나 백그라운드에서 위치를 추적하지 않습니다. 권한은 휴대폰 또는 브라우저 설정에서 언제든 끌 수 있으며 도시와 주소 검색은 계속 가능합니다.</p>
-    <p>앱은 마지막 지도 위치, 최근 검색, 저장한 충전소, 지도와 제보 캐시, 전송 대기 중인 내용을 기기에 저장합니다. 이 기록을 통해 방문하거나 검색한 지역을 알 수 있습니다. 웹 검색어와 웹에서 받은 현재 위치는 브라우저 안에서 처리합니다. 검색어를 외부 검색 서비스로 보내지 않습니다.</p>
+    <p>앱은 언어 설정, 마지막 지도 위치, 최근 검색, 저장한 충전소, 지도와 제보 캐시, 전송 대기 중인 내용을 기기에 저장합니다. 이 기록을 통해 방문하거나 검색한 지역을 알 수 있습니다. 웹 검색어와 웹에서 받은 현재 위치는 브라우저 안에서 처리합니다. 검색어를 외부 검색 서비스로 보내지 않습니다.</p>
     <h2>지도와 주변 제보 조회</h2>
     <p>앱에서 지도를 보거나 웹사이트에서 지도 보기를 선택하면 OpenStreetMap에 해당 구역의 지도 이미지를 요청하고 기기 또는 브라우저에 임시 저장합니다. 이때 IP 주소, 앱 또는 브라우저 정보, 웹사이트 출처와 요청한 지도 구역이 전송되어 대략적인 위치가 드러날 수 있습니다. 웹에서 목록만 보는 동안에는 지도 이미지를 요청하지 않습니다.</p>
     <p>앱에서 최근 제보를 불러올 때는 지도 주변 충전소 식별자를 Google Cloud Firestore에 보냅니다. 웹에서는 ‘최근 후기’를 누를 때만 선택한 충전소 식별자를 Google Cloud Firestore에 보내 공개 제보를 조회합니다. 이때 검색어, GPS 좌표, 계정 정보는 보내지 않습니다. 네트워크 연결에 IP 주소가 사용되며, 충전소 식별자로 조회 지점을 추정할 수 있습니다. 웹 조회 결과는 15분간 브라우저 메모리에 캐시하고 별도 파일이나 웹 저장소에 기록하지 않습니다.</p>

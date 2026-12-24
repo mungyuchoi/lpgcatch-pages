@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#006450">
+  <meta name="referrer" content="no-referrer">
+  <title>LPG Catch · Help and privacy</title>
+  <link rel="icon" href="./icon.svg">
+  <link rel="stylesheet" href="./style.css">
+  <style>
+    .guides {word-break: normal; letter-spacing: -.01em}
+    .guides .languages {display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 28px}
+    .guides .languages a {display: inline-flex; align-items: center; min-height: 44px; color: var(--green); text-decoration: none; border: 1px solid var(--line); padding: 6px 14px; border-radius: 22px; font-weight: 650; font-size: 15px}
+    .guides .languages a:is(:hover, :focus-visible) {border-color: var(--green)}
+    .guides .languages a[aria-current] {background: var(--green); color: white}
+    .guides section {scroll-margin-top: 270px}
+    .guides h2 {font-size: 1.3rem; letter-spacing: -.025em}
+    .guides .contact {border-top: 1px solid var(--line); padding-top: 22px}
+    .guides .contact a {display: inline-block; padding: 8px 0; margin-right: 16px}
+    .guides strong {color: var(--ink)}
+    .guides .sources {font-size: 14px; color: var(--muted)}
+    .guides .advice {padding: 14px 18px; background: var(--light); border-radius: 12px; margin-top: 18px}
+    @media(max-width: 680px) {
+      .guides {padding-top: 22px}
+      .guides .languages a {padding: 5px 12px; font-size: 14px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap">
+      <a class="brand" href="./"><img src="./logo.svg" width="27" height="34" alt="">LPG Catch</a>
+      <a class="help" lang="ko" href="./support.html">한국어</a>
+    </nav>
+  </header>
+  <main class="wrap doc guides">
+    <nav class="languages" aria-label="Language">
+      <a href="#en" lang="en" hreflang="en">English</a>
+      <a href="#de" lang="de" hreflang="de">Deutsch</a>
+      <a href="#it" lang="it" hreflang="it">Italiano</a>
+      <a href="#pl" lang="pl" hreflang="pl">Polski</a>
+      <a href="#es" lang="es" hreflang="es">Español</a>
+      <a href="./support.html" lang="ko" hreflang="ko">한국어</a>
+    </nav>
+    <section id="en" lang="en">
+      <h1>Help and privacy</h1>
+      <p>Search for a city, address or station. You can also use your location. Tap a pin for visit reports and directions. To change the app language, open <strong>Profile → Language</strong>.</p>
+      <p class="advice">Distances are straight lines. Before a detour, check with the station that it sells autogas, has the right connector and operates the pump when you plan to arrive. Shop and pump hours may differ. Listings can be incomplete or outdated.</p>
+      <h2>Share a visit or flag spam</h2>
+      <p>Tap <strong>+</strong> in the app and select a station you visited. Only report what you observed. Enter a price only if you know the currency and price per litre. Your station, visit time, result and any prices, connectors or tags you select are public. A new check-in replaces your previous one at that station. The app retries queued submissions when online.</p>
+      <p>False reports, ads and spam are prohibited. Tap the flag beside a check-in and confirm <strong>Flag</strong> to hide it and request a review.</p>
+      <h2>Delete a check-in or your account</h2>
+      <p>On the device you used to post, open <strong>Profile → My check-ins</strong>. In version 1.1, tap the bin beside a station and confirm. If offline, the app sends the request when you reconnect.</p>
+      <p>For permanent deletion, connect to the internet and choose <strong>Profile → Delete my check-ins and account</strong>. Confirm to remove the anonymous account, public check-ins, ownership links, flags and pending submissions. Wait for confirmation. If interrupted, reconnect and retry from the same menu before uninstalling or changing devices.</p>
+      <h2>How your data is used</h2>
+      <p>Searches, saved stations and the last map position stay on your device. Location is optional. OpenStreetMap receives your IP address and requested map area. External navigation apps receive the destination. To load reports, the app sends nearby station IDs to Google Cloud Firestore. On the web, it sends the selected ID when you request recent reports.</p>
+      <p>Posting or flagging creates an anonymous Firebase account. Its ID is kept separate from public posts. Firestore stores reports in Seoul, South Korea. Google may process authentication and security data abroad, including in the US. GitHub Pages logs site visitors’ IP addresses for security.</p>
+      <p>Check-ins remain until replaced or deleted. Account and flag records remain until deleted. Cached copies can persist until refreshed. Firebase Authentication retains IP logs for a few weeks and may take up to 180 days to erase authentication data from backups after deletion.</p>
+      <p><a href="./privacy.html" hreflang="ko">Full privacy policy in Korean</a> · <a href="https://firebase.google.com/support/privacy">Firebase privacy</a></p>
+      <p class="sources">Station data from <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> and <a href="https://www.data.go.kr/data/15001643/fileData.do">Korea Gas Safety Corporation</a>. <a href="./stations.json" download>Download data</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a></p>
+      <h2 class="contact">Contact and station partnerships</h2>
+      <p>For corrections or deletion requests without device access, send the station and approximate visit date. We can delete posts only if we can verify ownership. Never send passwords or tokens.</p>
+      <p><a href="mailto:basketmq88@gmail.com">basketmq88@gmail.com</a> <a href="mailto:basketmq88@gmail.com?subject=LPG%20Catch%20partnership">Partner with us</a></p>
+    </section>
+    <section id="de" lang="de">
+      <h1>Hilfe und Datenschutz</h1>
+      <p>Suche nach einer Stadt, Adresse oder Tankstelle oder nutze deinen Standort. Tippe auf eine Markierung, um Berichte und die Route zu sehen. Die Sprache der App änderst du unter <strong>Profil → Sprache</strong>.</p>
+      <p class="advice">Die Entfernungen sind Luftlinien. Frag vor einem Umweg nach, ob die Tankstelle Autogas anbietet, der Anschluss passt und die Zapfsäule zur gewünschten Zeit zugänglich ist. Die Öffnungszeiten des Shops können abweichen. Einträge können fehlen oder veraltet sein.</p>
+      <h2>Besuch eintragen oder Spam melden</h2>
+      <p>Tippe in der App auf <strong>+</strong> und wähle eine besuchte Tankstelle. Teile nur eigene Beobachtungen. Gib einen Preis nur an, wenn du Währung und Literpreis kennst. Tankstelle, Besuchszeit, Ergebnis sowie optionale Angaben zu Preis, Anschluss und Ausstattung sind öffentlich. Ein neuer Beitrag ersetzt deinen bisherigen an dieser Tankstelle. Ausstehende Beiträge werden bei bestehender Verbindung erneut gesendet.</p>
+      <p>Falschangaben, Werbung und Spam sind untersagt. Tippe neben einem Beitrag auf die Flagge und bestätige mit <strong>Melden</strong>, um ihn auszublenden und prüfen zu lassen.</p>
+      <h2>Beitrag oder Konto löschen</h2>
+      <p>Öffne auf dem ursprünglichen Gerät <strong>Profil → Meine Beiträge</strong>. Ab Version 1.1 kannst du neben der Tankstelle auf den Papierkorb tippen und die Löschung bestätigen. Offline wird die Anfrage beim nächsten Verbindungsaufbau gesendet.</p>
+      <p>Um alles dauerhaft zu löschen, wähle bei bestehender Internetverbindung <strong>Profil → Beiträge und Konto löschen</strong>. Damit entfernst du das anonyme Konto, deine öffentlichen Beiträge, deren Zuordnung, Meldungen und ausstehende Einträge. Warte auf die Bestätigung. Bei einem Abbruch verbinde dich erneut und wiederhole den Vorgang im selben Menü, bevor du die App entfernst oder das Gerät wechselst.</p>
+      <h2>Verwendung deiner Daten</h2>
+      <p>Suchverlauf, Merkliste und letzte Kartenposition bleiben auf deinem Gerät. Der Standortzugriff ist freiwillig. OpenStreetMap erhält die IP-Adresse und den Kartenausschnitt, externe Navigationsdienste das Ziel. Für Berichte sendet die App die Kennungen naher Tankstellen an Google Cloud Firestore. Auf der Website wird beim Abruf der Berichte nur die Kennung der gewählten Tankstelle gesendet.</p>
+      <p>Beim Eintragen oder Melden erstellt Firebase ein anonymes Konto. Seine Kennung bleibt von öffentlichen Beiträgen getrennt. Firestore speichert die Daten in Seoul, Südkorea. Google kann Anmelde- und Sicherheitsdaten im Ausland verarbeiten, auch in den USA. GitHub Pages protokolliert die IP-Adressen der Websitebesucher aus Sicherheitsgründen.</p>
+      <p>Beiträge bleiben bis zum Ersetzen oder Löschen gespeichert, Konten und Meldungen bis zur Löschung. Kopien im Cache können bis zur Aktualisierung bestehen bleiben. Firebase Authentication speichert IP-Protokolle einige Wochen. Das Entfernen der Anmeldedaten aus Sicherungskopien kann nach der Löschung bis zu 180 Tage dauern.</p>
+      <p><a href="./privacy.html" hreflang="ko">Vollständige Datenschutzerklärung auf Koreanisch</a> · <a href="https://firebase.google.com/support/privacy">Datenschutz bei Firebase</a></p>
+      <p class="sources">Daten von <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> und der <a href="https://www.data.go.kr/data/15001643/fileData.do">Korea Gas Safety Corporation</a>. <a href="./stations.json" download>Daten herunterladen</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a></p>
+      <h2 class="contact">Kontakt und Partnerschaften</h2>
+      <p>Für Korrekturen oder Löschanfragen ohne Gerätezugriff nenne uns die Tankstelle und den ungefähren Besuchstag. Wir können Beiträge nur bei nachweisbarer Urheberschaft löschen. Sende keine Passwörter oder Zugangstoken.</p>
+      <p><a href="mailto:basketmq88@gmail.com">basketmq88@gmail.com</a> <a href="mailto:basketmq88@gmail.com?subject=LPG%20Catch%20Partnerschaft">Partner werden</a></p>
+    </section>
+    <section id="it" lang="it">
+      <h1>Assistenza e privacy</h1>
+      <p>Cerca una città, un indirizzo o un distributore, oppure usa la tua posizione. Tocca un indicatore per vedere le visite e le indicazioni stradali. Per cambiare lingua nell’app, vai su <strong>Profilo → Lingua</strong>.</p>
+      <p class="advice">Le distanze sono in linea d’aria. Prima di fare una deviazione, verifica con il distributore la disponibilità di GPL per auto, il tipo di attacco e gli orari della pompa. Gli orari del negozio possono essere diversi. Alcuni dati potrebbero mancare o non essere aggiornati.</p>
+      <h2>Registrare una visita o segnalare spam</h2>
+      <p>Tocca <strong>+</strong> nell’app e scegli un distributore che hai visitato. Inserisci solo dati verificati di persona. Indica il prezzo solo se conosci la valuta e il costo al litro. Distributore, ora della visita, esito ed eventuali dati su prezzo, attacco e servizi sono pubblici. Una nuova visita sostituisce la tua precedente presso lo stesso distributore. L’app riprova a inviare i dati in attesa quando torna la connessione.</p>
+      <p>Non sono ammessi dati falsi, pubblicità o spam. Tocca la bandierina accanto a una visita e conferma con <strong>Segnala</strong> per nasconderla e richiedere una verifica.</p>
+      <h2>Eliminare una visita o l’account</h2>
+      <p>Sul dispositivo usato per pubblicare, vai su <strong>Profilo → Le mie visite</strong>. Dalla versione 1.1, tocca il cestino accanto al distributore e conferma. Se sei offline, la richiesta verrà inviata quando tornerà la connessione.</p>
+      <p>Per eliminare tutto definitivamente, connettiti a Internet e seleziona <strong>Profilo → Elimina visite e account</strong>. La conferma elimina l’account anonimo, le visite pubbliche, i collegamenti all’autore, le segnalazioni e gli invii in attesa. Attendi la conferma finale. In caso di interruzione, riconnettiti e riprova dallo stesso menu prima di disinstallare l’app o cambiare dispositivo.</p>
+      <h2>Come usiamo i dati</h2>
+      <p>Le ricerche, i preferiti e l’ultima posizione sulla mappa restano sul dispositivo. La condivisione della posizione è facoltativa. OpenStreetMap riceve l’indirizzo IP e l’area richiesta sulla mappa. I servizi di navigazione esterni ricevono la destinazione. Per consultare le visite, l’app invia gli identificativi dei distributori vicini a Google Cloud Firestore. Sul sito, quando richiedi le visite recenti, viene inviato solo l’identificativo del distributore scelto.</p>
+      <p>Quando registri una visita o invii una segnalazione, Firebase crea un account anonimo. Il suo identificativo resta separato dai contributi pubblici. Firestore conserva i dati a Seul, in Corea del Sud. Google può trattare i dati di autenticazione e sicurezza all’estero, anche negli Stati Uniti. GitHub Pages registra gli indirizzi IP dei visitatori del sito per motivi di sicurezza.</p>
+      <p>Le visite restano fino alla sostituzione o eliminazione, gli account e le segnalazioni fino all’eliminazione. Le copie in cache possono rimanere fino all’aggiornamento. Firebase Authentication conserva i registri IP per alcune settimane. La rimozione dei dati di autenticazione dai backup può richiedere fino a 180 giorni dalla cancellazione.</p>
+      <p><a href="./privacy.html" hreflang="ko">Informativa completa in coreano</a> · <a href="https://firebase.google.com/support/privacy">Privacy di Firebase</a></p>
+      <p class="sources">Dati di <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> e <a href="https://www.data.go.kr/data/15001643/fileData.do">Korea Gas Safety Corporation</a>. <a href="./stations.json" download>Scarica i dati</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a></p>
+      <h2 class="contact">Contatti e collaborazioni</h2>
+      <p>Per correzioni o richieste di cancellazione senza accesso al dispositivo, indica il distributore e la data approssimativa della visita. Possiamo eliminare un contributo solo se possiamo verificarne l’autore. Non inviare password o token.</p>
+      <p><a href="mailto:basketmq88@gmail.com">basketmq88@gmail.com</a> <a href="mailto:basketmq88@gmail.com?subject=LPG%20Catch%20collaborazione">Proponi una collaborazione</a></p>
+    </section>
+    <section id="pl" lang="pl">
+      <h1>Pomoc i prywatność</h1>
+      <p>Wyszukaj miasto, adres lub stację albo użyj swojej lokalizacji. Dotknij znacznika, aby zobaczyć wpisy kierowców i trasę. Język aplikacji zmienisz w menu <strong>Profil → Język</strong>.</p>
+      <p class="advice">Odległości podajemy w linii prostej. Przed zjazdem z trasy sprawdź na stacji dostępność LPG do samochodów, rodzaj złącza i godziny pracy dystrybutora. Sklep może mieć inne godziny otwarcia. Dane mogą być niepełne lub nieaktualne.</p>
+      <h2>Dodawanie wpisu i zgłaszanie spamu</h2>
+      <p>Dotknij <strong>+</strong> w aplikacji i wybierz odwiedzoną stację. Opisz tylko własne doświadczenia. Cenę wpisz tylko wtedy, gdy znasz walutę i kwotę za litr. Nazwa stacji, czas wizyty, wynik tankowania i wybrane informacje o cenie, złączu oraz usługach są publiczne. Nowy wpis zastępuje Twój poprzedni wpis o tej stacji. Aplikacja ponowi wysyłanie po odzyskaniu połączenia.</p>
+      <p>Fałszywe wpisy, reklamy i spam są zabronione. Dotknij flagi przy wpisie i wybierz <strong>Zgłoś</strong>, aby ukryć wpis i przekazać go do sprawdzenia.</p>
+      <h2>Usuwanie wpisu lub konta</h2>
+      <p>Na urządzeniu użytym do publikacji otwórz <strong>Profil → Moje wpisy</strong>. Od wersji 1.1 możesz dotknąć kosza obok nazwy stacji i potwierdzić usunięcie. W trybie offline aplikacja wyśle żądanie po odzyskaniu połączenia.</p>
+      <p>Aby trwale usunąć konto, połącz się z internetem i wybierz <strong>Profil → Usuń moje wpisy i konto</strong>. Potwierdź usunięcie anonimowego konta, publicznych wpisów, powiązań z autorem, zgłoszeń i danych oczekujących na wysłanie. Poczekaj na potwierdzenie. W razie przerwy połącz się ponownie i ponów operację w tym samym menu przed odinstalowaniem aplikacji lub zmianą urządzenia.</p>
+      <h2>Jak wykorzystujemy dane</h2>
+      <p>Wyszukiwania, zapisane stacje i ostatnia pozycja na mapie pozostają na urządzeniu. Udostępnianie lokalizacji jest opcjonalne. OpenStreetMap otrzymuje adres IP i wybrany obszar mapy, a zewnętrzna nawigacja otrzymuje cel podróży. Aby pobrać wpisy, aplikacja wysyła identyfikatory pobliskich stacji do Google Cloud Firestore. W witrynie przy pobieraniu wpisów wysyłany jest tylko identyfikator wybranej stacji.</p>
+      <p>Po dodaniu wpisu lub zgłoszeniu nadużycia Firebase tworzy anonimowe konto. Jego identyfikator jest przechowywany oddzielnie od publicznych wpisów. Firestore przechowuje dane w Seulu w Korei Południowej. Google może przetwarzać dane uwierzytelniania i bezpieczeństwa również za granicą, w tym w USA. Ze względów bezpieczeństwa GitHub Pages zapisuje adresy IP osób odwiedzających stronę.</p>
+      <p>Wpisy pozostają do czasu zastąpienia lub usunięcia, konta i zgłoszenia do czasu usunięcia. Kopie w pamięci podręcznej mogą pozostać do kolejnej aktualizacji. Firebase Authentication przechowuje dzienniki IP przez kilka tygodni. Usunięcie danych uwierzytelniania z kopii zapasowych może potrwać do 180 dni po usunięciu konta.</p>
+      <p><a href="./privacy.html" hreflang="ko">Pełna polityka prywatności po koreańsku</a> · <a href="https://firebase.google.com/support/privacy">Prywatność w Firebase</a></p>
+      <p class="sources">Źródła danych to <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> i <a href="https://www.data.go.kr/data/15001643/fileData.do">Korea Gas Safety Corporation</a>. <a href="./stations.json" download>Pobierz dane</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a></p>
+      <h2 class="contact">Kontakt i współpraca</h2>
+      <p>Jeśli chcesz poprawić dane lub usunąć wpis bez dostępu do urządzenia, podaj nazwę stacji i przybliżoną datę wizyty. Możemy usunąć wpis po potwierdzeniu autorstwa. Nie wysyłaj haseł ani tokenów.</p>
+      <p><a href="mailto:basketmq88@gmail.com">basketmq88@gmail.com</a> <a href="mailto:basketmq88@gmail.com?subject=LPG%20Catch%20wspolpraca">Zaproponuj współpracę</a></p>
+    </section>
+    <section id="es" lang="es">
+      <h1>Ayuda y privacidad</h1>
+      <p>Busca una ciudad, dirección o estación, o usa tu ubicación. Pulsa un marcador para ver las visitas y cómo llegar. Para cambiar el idioma de la aplicación, abre <strong>Perfil → Idioma</strong>.</p>
+      <p class="advice">Las distancias se muestran en línea recta. Antes de desviarte, confirma con la estación si vende GLP para coches, qué conector utiliza y a qué hora funciona el surtidor. El horario de la tienda puede ser distinto. Los datos pueden estar incompletos o desactualizados.</p>
+      <h2>Registrar una visita o denunciar spam</h2>
+      <p>Pulsa <strong>+</strong> en la aplicación y selecciona una estación que hayas visitado. Comparte solo lo que hayas comprobado personalmente. Indica el precio únicamente si conoces la moneda y el importe por litro. La estación, la hora de la visita, el resultado y los datos opcionales de precio, conector y servicios son públicos. Cada visita sustituye a la anterior en esa estación. La aplicación reintenta los envíos pendientes al recuperar la conexión.</p>
+      <p>No se admiten avisos falsos, publicidad ni spam. Pulsa la bandera junto a una visita y confirma con <strong>Denunciar</strong> para ocultarla y solicitar una revisión.</p>
+      <h2>Eliminar una visita o tu cuenta</h2>
+      <p>En el dispositivo desde el que publicaste, abre <strong>Perfil → Mis visitas</strong>. Desde la versión 1.1, pulsa la papelera junto a la estación y confirma. Si estás sin conexión, la solicitud se enviará cuando vuelvas a conectarte.</p>
+      <p>Para eliminar todo de forma permanente, conéctate a internet y selecciona <strong>Perfil → Eliminar mis visitas y mi cuenta</strong>. Al confirmar se eliminan la cuenta anónima, las visitas públicas, sus vínculos de autoría, las denuncias y los envíos pendientes. Espera la confirmación. Si se interrumpe la operación, vuelve a conectarte y repítela desde el mismo menú antes de desinstalar la aplicación o cambiar de dispositivo.</p>
+      <h2>Cómo usamos tus datos</h2>
+      <p>Las búsquedas, las estaciones guardadas y la última posición del mapa se quedan en tu dispositivo. Compartir tu ubicación es opcional. OpenStreetMap recibe la dirección IP y la zona del mapa solicitada. Los servicios de navegación externos reciben el destino. Para consultar visitas, la aplicación envía los identificadores de las estaciones cercanas a Google Cloud Firestore. En la web solo se envía el identificador de la estación elegida al solicitar las visitas recientes.</p>
+      <p>Al registrar una visita o enviar una denuncia, Firebase crea una cuenta anónima. Su identificador se guarda separado de las publicaciones. Firestore almacena los datos en Seúl, Corea del Sur. Google puede procesar datos de autenticación y seguridad en otros países, incluido Estados Unidos. GitHub Pages registra las direcciones IP de los visitantes por seguridad.</p>
+      <p>Las visitas se conservan hasta que se sustituyen o eliminan. Las cuentas y denuncias se conservan hasta su eliminación. Las copias en caché pueden permanecer hasta la siguiente actualización. Firebase Authentication conserva los registros de IP unas semanas. La eliminación de los datos de autenticación de las copias de seguridad puede tardar hasta 180 días tras borrar la cuenta.</p>
+      <p><a href="./privacy.html" hreflang="ko">Política de privacidad completa en coreano</a> · <a href="https://firebase.google.com/support/privacy">Privacidad de Firebase</a></p>
+      <p class="sources">Datos de <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> y <a href="https://www.data.go.kr/data/15001643/fileData.do">Korea Gas Safety Corporation</a>. <a href="./stations.json" download>Descargar datos</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a></p>
+      <h2 class="contact">Contacto y colaboración</h2>
+      <p>Para solicitar correcciones o eliminar visitas sin acceso al dispositivo, indica la estación y la fecha aproximada de la visita. Solo podemos eliminar publicaciones si verificamos su autoría. No envíes contraseñas ni códigos de acceso.</p>
+      <p><a href="mailto:basketmq88@gmail.com">basketmq88@gmail.com</a> <a href="mailto:basketmq88@gmail.com?subject=LPG%20Catch%20colaboracion">Proponer una colaboración</a></p>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <nav class="footer-nav" lang="ko" aria-label="한국어 안내">
+        <strong>LPG Catch</strong>
+        <a href="./support.html">이용 안내 및 문의</a>
+        <a href="./privacy.html">개인정보 처리방침</a>
+        <a href="./delete-account.html">계정 삭제</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    // Leave all sections accessible to readers without JavaScript.
+    const guides = [...document.querySelectorAll('.guides section')];
+    const menu = document.querySelector('.languages');
+    function showLanguage() {
+      const section = guides.find(item => '#' + item.id === location.hash) || guides[0];
+      for (const item of guides) item.hidden = item !== section;
+      for (const link of menu.querySelectorAll('a')) {
+        if (link.hash === '#' + section.id) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      }
+      document.documentElement.lang = section.lang;
+      menu.setAttribute('aria-label', {en:'Language', de:'Sprache', it:'Lingua', pl:'Język', es:'Idioma'}[section.lang]);
+      document.title = 'LPG Catch · ' + section.querySelector('h1').textContent;
+    }
+    showLanguage();
+    window.addEventListener('hashchange', showLanguage);
+  </script>
+</body>
+</html>

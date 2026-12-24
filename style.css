@@ -213,3 +213,9 @@ footer p a {text-decoration: underline; text-underline-offset: 3px}
   .actions .review-button, .actions a {font-size: 14px; gap: 4px}
   #station-map .review-button, #station-map .route {padding-inline: 6px}
 }
+
+.nav-actions {display:flex;align-items:center;gap:18px}
+.install {display:inline-flex;align-items:center;background:var(--lime);color:var(--ink);padding:9px 16px;border-radius:30px;font-weight:700;font-size:14px}
+.install:hover {background:#e4ffac}
+@media(max-width:470px){.nav-actions{gap:9px}.install{padding:8px;font-size:12px}.nav-actions .help{font-size:12px}}
+@media(max-width:355px){.nav-actions .help{display:none}}

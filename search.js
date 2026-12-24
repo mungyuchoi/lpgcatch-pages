@@ -29,6 +29,13 @@ const cities = [
   ['잘츠부르크', 47.81, 13.055, 'Salzburg'],
   ['도쿄', 35.68, 139.76, 'Tokyo', '東京'],
   ['오사카', 34.6937, 135.502, 'Osaka', '大阪'],
+  ['뮌징엔', 46.874, 7.561, 'Münsingen', 'Muensingen'],
+  ['볼로냐', 44.494, 11.343, 'Bologna'],
+  ['자그레브', 45.813, 15.977, 'Zagreb'],
+  ['스플리트', 43.509, 16.44, 'Split'],
+  ['두브로브니크', 42.65, 18.092, 'Dubrovnik'],
+  ['아테네', 37.984, 23.728, 'Athens', 'Αθήνα'],
+  ['브라티슬라바', 48.1486, 17.1077, 'Bratislava'],
   ['부다페스트', 47.4979, 19.0402, 'Budapest'],
 ].map(([name, lat, lon, ...aliases]) => ({name, lat, lon, terms: [name, ...aliases].map(normalize)}));
 
@@ -86,6 +93,14 @@ function stationItem({station: s, km}, index) {
   else get('.hours').remove();
   if (s.adapter) get('.adapter').textContent = '커넥터 ' + s.adapter;
   else get('.adapter').remove();
+  if (s.operatorUrl?.startsWith('https://') && s.operatorChecked) {
+    const source = document.createElement('a');
+    source.href = s.operatorUrl;
+    source.textContent = '운영사 LPG 안내 · ' + s.operatorChecked + ' 자료 확인';
+    source.target = '_blank';
+    source.rel = 'noopener noreferrer';
+    get('.facts').append(source);
+  }
   if (s.country === 'KR') {
     const point = encodeURIComponent(title.replaceAll(',', ' ')) + ',' + coordinates;
     get('.map').href = 'https://map.kakao.com/link/map/' + point;
