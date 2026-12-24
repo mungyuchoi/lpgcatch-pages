@@ -187,3 +187,29 @@ footer p a {text-decoration: underline; text-underline-offset: 3px}
   .filters button, .filters select {padding: 0 7px; font-size: 13px}
   .filters select {max-width: 104px}
 }
+
+.review-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 45px; padding: 0 14px; font-size: 15px; font-weight: 650;
+  color: var(--green); background: var(--light); border: 1px solid var(--line); border-radius: 11px;
+}
+.review-button:is(:hover, [aria-expanded=true]) {background: #e4f5ee; border-color: var(--green)}
+.review-panel {padding: 14px 18px; margin: -8px 6px 18px 68px; border-radius: 12px; background: var(--light); font-size: 15px; color: var(--ink)}
+.review-panel small {display: block; font-size: 13px; color: var(--muted); margin-bottom: 9px}
+.review-panel div {display: flex; gap: 4px 12px; align-items: baseline; flex-wrap: wrap}
+.review-panel div + div {border-top: 1px solid var(--line); margin-top: 9px; padding-top: 9px}
+.review-panel time {font-size: 13px; color: var(--muted)}
+.review-panel button {text-decoration: underline; text-underline-offset: 3px; color: var(--green); min-height: 34px; padding: 0 4px}
+#station-map .review-button {font-size: 14px; min-height: 42px; margin-right: 7px; padding: 0 10px}
+#station-map .review-panel {margin: 10px 0 0; font-size: 14px; padding: 10px}
+#station-map .review-panel span {flex-basis: 100%}
+@media (max-width: 680px) {
+  .actions .review-button {flex: 1.25; white-space: nowrap; padding: 0 6px}
+  .actions a {padding: 0 6px}
+  .review-panel {margin: -8px 0 18px; padding: 13px}
+  .review-panel span {flex-basis: 100%}
+}
+@media (max-width: 370px) {
+  .actions .review-button, .actions a {font-size: 14px; gap: 4px}
+  #station-map .review-button, #station-map .route {padding-inline: 6px}
+}

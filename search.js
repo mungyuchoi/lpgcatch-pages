@@ -97,6 +97,8 @@ function stationItem({station: s, km}, index) {
   for (const a of node.querySelectorAll('.actions a')) {
     a.setAttribute('aria-label', title + ' ' + a.textContent + ' (새 창)');
   }
+  if (typeof bindReviews === 'function') bindReviews(node, s);
+  else get('.review-button').hidden = true;
   return node;
 }
 
@@ -283,9 +285,12 @@ function openStation(entry) {
   // Use the same text-only fields and destination links as the accessible list.
   const row = stationItem(entry, 0);
   const box = document.createElement('div');
-  box.append(row.querySelector('h3'), row.querySelector('.address'), row.querySelector('.route'));
-  L.popup({maxWidth: Math.min(275, map.getSize().x - 80), offset: [0, -14]})
+  const panel = row.querySelector('.review-panel');
+  box.append(row.querySelector('h3'), row.querySelector('.address'), row.querySelector('.review-button'),
+    row.querySelector('.route'), panel);
+  const popup = L.popup({maxWidth: Math.min(275, map.getSize().x - 80), maxHeight: map.getSize().y - 100, offset: [0, -14]})
     .setLatLng(entry.station).setContent(box).openOn(map);
+  panel.addEventListener('reviewresize', () => popup.update());
 }
 
 function drawPins() {

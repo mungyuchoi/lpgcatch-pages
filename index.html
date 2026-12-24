@@ -9,6 +9,7 @@
   <title>LPG 캐치 · 차량용 LPG 충전소 찾기</title>
   <link rel="icon" href="./icon.svg">
   <link rel="stylesheet" href="./style.css">
+  <script src="./reviews.js" defer></script>
   <script src="./search.js" defer></script>
 </head>
 <body>
@@ -19,6 +20,7 @@
     <symbol id="rows" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"/></symbol>
     <symbol id="map" viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2V5Zm6-2v16m6-14v16"/></symbol>
     <symbol id="route" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="m20 2-18 8q-2 1 .5 1.8L10 14l2.2 7.5q.8 2.5 1.8.5l8-18q1-3-2-2Z"/></symbol>
+    <symbol id="review" viewBox="0 0 24 24"><path d="M3 5q0-2 2-2h14q2 0 2 2v10q0 2-2 2H9l-6 4V5ZM8 8h8m-8 4h5"/></symbol>
     <symbol id="phone" viewBox="0 0 24 24"><path d="M6 3h2l2 5-2.5 2.5c1.8 3 3 4.2 6 6L16 14l5 2v2q0 3-4 3C11 21 3 13 3 7q0-4 3-4Z"/></symbol>
     <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></symbol>
     <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.3"/></symbol>
@@ -103,10 +105,12 @@
           </div>
         </div>
         <div class="actions">
+          <button type="button" class="review-button" aria-expanded="false"><svg class="ico"><use href="#review"/></svg>최근 후기</button>
           <a class="map" target="_blank" rel="noopener noreferrer"><svg class="ico"><use href="#map"/></svg>지도</a>
           <a class="route" target="_blank" rel="noopener noreferrer"><svg class="ico"><use href="#route"/></svg>길찾기</a>
         </div>
       </article>
+      <div class="review-panel" role="status" hidden></div>
     </li>
   </template>
 </body>
