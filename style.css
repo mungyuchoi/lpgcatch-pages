@@ -1,0 +1,160 @@
+:root {
+  --green: #006450;
+  --ink: #122f2a;
+  --lime: #c6fa68;
+  --light: #f2f7f5;
+  --muted: #536b65;
+  --line: #dfe8e4;
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 16px;
+  letter-spacing: -.025em;
+  color: var(--ink);
+  line-height: 1.5;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+* {box-sizing: border-box}
+body, h1, h2, h3, p, ol {margin: 0}
+a {text-decoration: none; color: inherit}
+button, input, select {font: inherit; letter-spacing: inherit; color: inherit; border: 0; padding: 0; background: transparent}
+button, select {cursor: pointer}
+button:disabled {cursor: progress; opacity: .6}
+button, a, input, select {touch-action: manipulation}
+[hidden] {display: none !important}
+:focus-visible {outline: 3px solid #de5716; outline-offset: 3px}
+header :focus-visible, .hero :focus-visible {outline-color: #f7bd62}
+.skip {position: absolute; z-index: 20; left: 12px; top: -100px; padding: 10px 14px; background: white}
+.skip:focus {top: 8px}
+.symbols {position: absolute; width: 0; height: 0}
+.ico {flex: none; width: 1.22em; height: 1.22em; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round}
+.wrap {width: min(1080px, 88%); margin-inline: auto}
+header, .hero {background: var(--green); color: white}
+header nav {display: flex; align-items: center; justify-content: space-between; min-height: 72px}
+.brand, .help {display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 800; font-size: 23px; letter-spacing: -.04em}
+.help {font-size: 15px; font-weight: 600; color: #edfff8}
+.help:hover, footer a:hover {text-decoration: underline}
+.hero {position: relative; overflow: hidden}
+.scene {position: absolute; bottom: 0; right: 0; width: min(66%, 810px); max-height: 100%; object-fit: contain; object-position: right bottom}
+.hero .wrap {position: relative; padding: 32px 0 53px}
+h1 {font-size: clamp(36px, 4vw, 52px); line-height: 1.2; letter-spacing: -.05em; font-weight: 800}
+.lead {color: #d8f6eb; margin-top: 11px; font-size: 18px}
+form {display: flex; align-items: center; width: min(555px, 55%); border-radius: 16px; background: white; margin-top: 31px; padding: 7px; box-shadow: 0 5px 18px #00353025}
+form:focus-within {outline: 3px solid var(--lime); outline-offset: 3px}
+.magnify {order: -1; width: 46px; height: 46px; display: grid; place-items: center; color: var(--green); font-size: 20px}
+#query {flex: 1; color: var(--ink); padding: 0 10px 0 1px; min-width: 0; height: 48px; outline: none; font-size: 17px}
+#query::placeholder {color: #6d807a}
+#locate, .shortcuts button, .filters button, .filters select, .actions a, .reset, .more {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-weight: 650;
+  height: 45px; border-radius: 11px; font-size: 15px; padding: 0 17px;
+}
+#locate {background: var(--lime); color: #103e31; height: 48px}
+#locate:hover {background: #b6eb59}
+.shortcuts {display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap}
+.shortcuts button {font-size: 14px; height: 37px; padding: 0 16px; color: white; border-radius: 24px; border: 1px solid #ffffff66; background: #006450bb}
+.shortcuts button:hover {border-color: white}
+.shortcuts [aria-pressed=true] {color: var(--lime); border-color: var(--lime); background: #004d40}
+#results {padding: 40px 0 64px; outline: 0; min-height: 430px}
+#notice {padding: 14px; border-radius: 12px; background: #fff3cf; margin-bottom: 20px}
+.tools, .filters, .line, .actions, .facts, .facts a, .hours, .caution, .footer-nav {display: flex; align-items: center}
+.tools {justify-content: space-between; gap: 18px; flex-wrap: wrap}
+h2 {font-size: 26px; font-weight: 750; letter-spacing: -.045em; line-height: 1.3}
+#summary {margin-top: 5px; color: var(--muted); font-size: 15px}
+.filters, .actions {gap: 8px}
+.filters button, .filters select, .map, .more, .reset {border: 1px solid #ccdad6; background: white}
+.filters select {padding-right: 8px; max-width: min(170px, 45vw)}
+.filters [aria-pressed=true], .filters [aria-pressed=true]:hover {background: #e7f7ef; color: var(--green); border-color: var(--green)}
+.filters button:hover, .filters select:hover, .map:hover, .more:hover, .reset:hover {background: var(--light); border-color: var(--green)}
+.caution {margin-top: 21px; gap: 7px; font-size: 14px; line-height: 1.5; color: #356157; padding: 12px 16px; border-radius: 10px; background: var(--light)}
+ol {list-style: none; padding: 0}
+li {border-bottom: 1px solid var(--line)}
+article {display: flex; align-items: center; gap: 20px; padding: 25px 6px}
+.rank {flex: none; display: grid; place-items: center; background: var(--light); color: var(--green); font-size: 16px; width: 43px; height: 43px; border-radius: 50%; font-weight: 700; font-variant-numeric: tabular-nums}
+li:first-child .rank {background: var(--lime); color: #003f35}
+.details {flex: auto}
+.line {gap: 12px; align-items: baseline}
+h3 {font-size: 20px; line-height: 1.35; letter-spacing: -.03em}
+.distance {color: var(--green); white-space: nowrap}
+.address {margin-top: 4px; color: var(--muted); font-size: 16px}
+.facts {margin-top: 8px; font-size: 14px; flex-wrap: wrap; gap: 5px 16px; color: var(--muted)}
+.facts:not(:has(*)) {display: none; margin: 0}
+.facts a, .hours {gap: 5px}
+.facts a {color: var(--green); text-decoration: underline; text-underline-offset: 3px; min-height: 25px}
+.actions {flex: none}
+.route {background: var(--green); color: white}
+.route:hover {background: #004e40}
+.more, .reset {display: flex; margin: 28px auto 0; min-width: 180px; color: var(--green)}
+footer {padding: 32px 0 48px; background: var(--light); color: var(--muted)}
+footer p {font-size: 13px; line-height: 1.85; margin-top: 20px}
+footer p a {text-decoration: underline; text-underline-offset: 3px}
+.footer-nav {gap: 8px 22px; flex-wrap: wrap; font-size: 14px}
+.footer-nav strong {font-size: 18px; color: var(--ink); margin-right: auto}
+.doc {max-width: 740px; padding: 52px 0 72px}
+.doc h1 {font-size: 36px}
+.doc h2 {margin: 38px 0 10px; font-size: 22px}
+.doc p, .doc li {margin-top: 12px; color: #334e47; line-height: 1.8}
+.doc ol, .doc ul {list-style: revert; padding-left: 22px}
+.doc li {border: 0}
+.doc a {color: var(--green); text-decoration: underline; text-underline-offset: 4px}
+.doc .date {color: var(--muted); font-size: 14px}
+@media (min-width: 1440px) {
+  .scene {right: calc((100% - 1440px)/2); mask-image: linear-gradient(90deg, black 84%, transparent)}
+}
+@media (max-width: 900px) {
+  .wrap {width: 92%}
+  .hero .wrap {padding: 28px 0 36px}
+  .scene {width: 67%}
+  .lead {font-size: 16px}
+  form {width: min(420px, 60%); padding: 5px; margin-top: 24px}
+  .shortcuts button {padding: 0 12px}
+  .actions a {padding: 0 13px}
+  article {gap: 14px; padding: 22px 0}
+  h3 {font-size: 19px}
+  .facts {font-size: 14px}
+}
+@media (max-width: 680px) {
+  .wrap {width: calc(100% - 38px)}
+  header nav {min-height: 58px}
+  .brand {font-size: 20px; gap: 8px}
+  .brand img {width: 23px; height: 29px}
+  .help {font-size: 14px}
+  .hero .wrap {padding-top: 18px; padding-bottom: 25px}
+  .scene {height: 160px; width: auto; right: -28px; top: -7px; mask-image: linear-gradient(0deg, transparent 1%, black 18%)}
+  .hero::after {content: ""; position: absolute; pointer-events: none; inset: 0; background: linear-gradient(90deg, var(--green) 42%, transparent 65%)}
+  .hero .wrap {z-index: 1}
+  h1 {font-size: clamp(26px, 7vw, 33px)}
+  .lead {font-size: 15px; margin-top: 10px; max-width: 175px}
+  form {width: 100%; border-radius: 13px; margin-top: 29px}
+  #query {font-size: 16px; height: 44px; padding-right: 4px}
+  .magnify {width: 36px; height: 44px; font-size: 17px}
+  #locate {height: 44px; font-size: 14px; padding: 0 11px}
+  .shortcuts {margin-top: 14px; gap: 6px}
+  .shortcuts button {font-size: 14px; padding: 0 clamp(8px, 2.6vw, 13px); height: 35px}
+  #results {padding: 27px 0 44px}
+  h2 {font-size: 23px}
+  #summary {font-size: 14px}
+  .tools {gap: 14px}
+  .filters button, .filters select {height: 42px; font-size: 14px; padding: 0 13px}
+  .caution {margin-top: 14px; padding: 11px 12px; font-size: 13px; align-items: flex-start}
+  .caution .ico {margin-top: 2px}
+  article {display: block; padding: 21px 0}
+  .rank {display: none}
+  .line {justify-content: space-between}
+  .address {font-size: 15px}
+  .distance {font-size: 15px}
+  .actions {margin-top: 14px}
+  .actions a {flex: 1; min-height: 44px}
+  .footer-nav {gap: 12px 15px}
+  .footer-nav strong {width: 100%}
+  .doc {padding: 35px 0 48px}
+  .doc h1 {font-size: 29px}
+  .doc h2 {font-size: 20px; margin-top: 27px}
+}
+@media (max-width: 370px) {
+  .hero::after {background: linear-gradient(90deg, var(--green) 47%, transparent 67%)}
+  .scene {height: 127px; top: 13px}
+  .wrap {width: calc(100% - 30px)}
+  .shortcuts {gap: 4px}
+  .shortcuts button {font-size: 13px; padding: 0 7px}
+  #locate {font-size: 13px; padding: 0 8px}
+  .magnify {width: 30px}
+}

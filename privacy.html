@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#006450">
+  <meta name="description" content="LPG 캐치 앱과 웹사이트에서 처리하는 위치, 제보 및 문의 정보와 삭제 방법을 안내합니다.">
+  <meta name="referrer" content="no-referrer">
+  <title>LPG 캐치 · 개인정보 처리방침</title>
+  <link rel="icon" href="./icon.svg">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header>
+    <nav class="wrap" aria-label="주 메뉴">
+      <a class="brand" href="./"><img src="./logo.svg" width="27" height="34" alt="">LPG 캐치</a>
+      <a class="help" href="./">충전소 찾기</a>
+    </nav>
+  </header>
+  <main class="wrap doc">
+    <h1>개인정보 처리방침</h1>
+    <p class="date">시행일 2026년 12월 25일</p>
+    <p>LPG 캐치 운영팀은 Android·iPhone 앱과 충전소 검색 웹사이트를 운영합니다. 이름이나 이메일 주소 없이 충전소를 찾을 수 있습니다. 광고, 결제, 방문 분석 도구는 사용하지 않습니다.</p>
+    <h2>위치와 검색</h2>
+    <p>현재 위치는 이용자가 위치 기능을 요청하고 권한을 허용했을 때 기기에서 주변 충전소와 거리를 계산하는 데 사용합니다. GPS 좌표를 제보에 첨부하거나 백그라운드에서 위치를 추적하지 않습니다. 권한은 휴대폰 또는 브라우저 설정에서 언제든 끌 수 있으며 도시와 주소 검색은 계속 가능합니다.</p>
+    <p>앱은 마지막 지도 위치, 최근 검색, 저장한 충전소, 지도와 제보 캐시, 전송 대기 중인 내용을 기기에 저장합니다. 이 기록을 통해 방문하거나 검색한 지역을 알 수 있습니다. 웹 검색어와 웹에서 받은 현재 위치는 브라우저 안에서 처리합니다. 검색어를 외부 검색 서비스로 보내지 않습니다.</p>
+    <h2>지도와 주변 제보 조회</h2>
+    <p>앱은 지도를 표시할 때 OpenStreetMap에 해당 구역의 지도 이미지를 요청하고 기기에 임시 저장합니다. 이때 IP 주소, 앱 정보와 요청한 지도 구역이 전송되어 대략적인 위치가 드러날 수 있습니다. 최근 제보를 불러올 때는 지도 주변 충전소 식별자를 Google Cloud Firestore에 보냅니다. 이 정보로도 조회 지점을 추정할 수 있습니다.</p>
+    <h2>익명 계정, 공개 제보와 신고</h2>
+    <p>제보 또는 신고를 전송할 때 Firebase Authentication으로 익명 계정을 생성합니다. 앱은 인증 정보를 기기의 보안 저장소에 보관합니다. 서버에서는 익명 사용자 식별자, 제보 소유권 연결 정보, 마지막 전송 기록을 작성자 확인, 본인 삭제 및 부정 이용 방지에 사용합니다.</p>
+    <p>충전소 식별자, 방문 시각, 충전 결과와 선택한 가격·통화·커넥터·태그는 누구나 볼 수 있습니다. 방문 지역과 시간이 공개된다는 점에 유의해 주세요. 익명 계정 식별자는 제보에 표시하지 않습니다. 신고 대상 식별자와 신고 시각은 운영팀의 검토와 조치를 위해 별도로 저장합니다. 전송 대기 중인 제보와 신고는 앱에서 연결이 회복되면 다시 전송합니다.</p>
+    <h2>외부 서비스와 처리 지역</h2>
+    <ul>
+      <li>Google의 <a href="https://firebase.google.com/support/privacy">Firebase Authentication 및 Cloud Firestore</a>를 인증과 제보 관리에 사용합니다. Firestore의 기본 저장 위치는 대한민국 서울(asia-northeast3)입니다. 인증과 보안 관련 정보는 미국 등 해외에서도 처리될 수 있습니다. 인증 시 Google은 IP 주소와 앱 접속 정보를 처리할 수 있습니다.</li>
+      <li>지도 이미지와 접속 기록에는 <a href="https://osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap 재단의 방침</a>이 적용됩니다. 웹사이트를 제공하는 <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages</a>는 보안을 위해 방문자의 IP 주소를 기록합니다. 이들 서비스의 서버는 국외에 있을 수 있습니다.</li>
+      <li>길찾기나 지도 링크를 누르면 목적지 좌표와 경우에 따라 충전소 이름이 외부 지도 서비스에 전달됩니다. 전화, 이메일, 외부 사이트를 열면 해당 서비스의 정책이 적용됩니다. 이메일로 문의하면 회신 주소와 문의 내용을 요청 처리에 사용합니다.</li>
+    </ul>
+    <h2>보관과 삭제</h2>
+    <p>공개 제보는 작성자가 갱신·삭제하거나 운영자가 삭제할 때까지, 익명 계정과 소유권·신고 기록은 삭제 요청 처리 또는 해당 계정 삭제 시까지 보관합니다. 문의 이메일은 처리를 마치면 삭제합니다. 다른 이용자의 기기에 저장된 제보 사본은 캐시가 갱신되거나 삭제될 때까지 남을 수 있습니다.</p>
+    <p>앱의 검색 기록과 저장 목록은 기기에 남습니다. 지도 및 제보 캐시는 갱신되거나 정리될 때까지 유지됩니다. 앱 삭제만으로 서버의 제보 또는 익명 계정이 삭제되지는 않습니다. 앱을 삭제하기 전에 <a href="./delete-account.html">내 제보와 계정 삭제</a>를 진행해 주세요. Google은 인증 관련 IP 로그를 몇 주간 보관하며, 계정 삭제 요청 후 인증 정보가 백업을 포함한 시스템에서 완전히 삭제되기까지 최대 180일이 걸릴 수 있습니다.</p>
+    <h2>권리 행사와 문의</h2>
+    <p>본인 정보의 열람·정정·삭제·처리 정지 및 동의 철회는 LPG 캐치 운영팀 <a href="mailto:basketmq88@gmail.com">basketmq88@gmail.com</a>으로 요청할 수 있습니다. 익명 계정의 소유 여부를 확인할 수 있는 범위에서 처리합니다. 처리방침이 바뀌면 이 페이지에 새 내용과 시행일을 게시합니다.</p>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div class="footer-nav">
+        <strong>LPG 캐치</strong>
+        <a href="./support.html">이용 안내 및 문의</a>
+        <a href="./privacy.html">개인정보 처리방침</a>
+        <a href="./delete-account.html">계정 삭제</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
